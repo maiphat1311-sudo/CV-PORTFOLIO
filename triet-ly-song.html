@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mai Tấn Phát — Triết Lý Giảng Dạy</title>
+  <meta name="description" content="Mai Tấn Phát — Triết Lý Giảng Dạy — Sinh viên Ngôn ngữ Anh LHU." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          colors: {
+            sage: {
+              950: '#041210',
+              900: '#081e1b',
+              800: '#0f302b'
+            },
+            mint: {
+              300: '#6ee7b7',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      background-color: #041210;
+      color: #ecfdf5;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      overflow-x: hidden;
+    }
+    .sage-bg-aura {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 14% 18%, rgba(16, 185, 129, 0.22), transparent 44%),
+        radial-gradient(circle at 86% 22%, rgba(251, 191, 36, 0.14), transparent 38%),
+        radial-gradient(circle at 74% 84%, rgba(20, 184, 166, 0.18), transparent 45%),
+        linear-gradient(135deg, #041210 0%, #09211d 55%, #061513 100%);
+    }
+    .sage-glass {
+      background: linear-gradient(155deg, rgba(10, 34, 30, 0.88), rgba(5, 20, 18, 0.94));
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px rgba(2, 12, 10, 0.55);
+    }
+    .sage-pill {
+      background: rgba(6, 26, 23, 0.88);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      backdrop-filter: blur(14px);
+    }
+    .mint-gradient-text {
+      background: linear-gradient(95deg, #ffffff 0%, #6ee7b7 52%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    /* 3D Lanyard Card */
+    .lanyard-perspective { perspective: 1200px; }
+    .lanyard-card {
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      width: 100%;
+      height: 410px;
+    }
+    .lanyard-card.is-flipped { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    .card-back { transform: rotateY(180deg); }
+    .modal-backdrop {
+      background: rgba(2, 10, 9, 0.82);
+      backdrop-filter: blur(8px);
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #cv-print-sheet, #cv-print-sheet * { visibility: visible; }
+      #cv-print-sheet { position: fixed; inset: 0; width: 100%; background: #fff; color: #0f172a; padding: 20px; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-mint-500/30 selection:text-mint-300">
+  <div class="sage-bg-aura"></div>
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[90] flex flex-col gap-2 pointer-events-none"></div>
+
+  <header class="max-w-7xl mx-auto px-4 sm:px-8 pt-4 pb-2">
+    <div class="sage-pill rounded-full px-4 py-2 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-full overflow-hidden border border-mint-400/60">
+          <img src="./assets/avatar.jpg" alt="Mai Tấn Phát" class="w-full h-full object-cover object-top" />
+        </div>
+        <div class="leading-tight">
+          <div class="text-xs font-bold text-white">Mai Tấn Phát</div>
+          <div class="font-mono text-[10px] text-mint-400">Triết lý • Philosophy</div>
+        </div>
+      </div>
+
+      
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="flex items-center bg-sage-950/90 border border-mint-500/30 rounded-full p-0.5 text-[11px] font-mono">
+          <button type="button" onclick="setLang('vi')" data-lang-btn="vi" class="lang-btn px-2 py-1 rounded-full bg-mint-500 text-sage-950 font-bold">VI</button>
+          <button type="button" onclick="setLang('en')" data-lang-btn="en" class="lang-btn px-2 py-1 rounded-full text-mint-300/75 hover:text-white">EN</button>
+        </div>
+        <button type="button" onclick="openCVModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 text-sage-950 font-bold text-xs shadow-[0_0_16px_rgba(52,211,153,0.4)] hover:brightness-110 transition">
+          <span>CV Studio</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+    <section id="blog" class="py-16 px-4 sm:px-8 max-w-7xl mx-auto">
+      <div class="mb-8">
+        <p class="font-mono text-xs tracking-[0.25em] uppercase text-mint-400 mb-2">06 / PHILOSOPHY &amp; NOTES</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white" data-i18n="blog.title">Triết lý Giảng dạy &amp; Chia sẻ</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="sage-glass rounded-2xl p-6 space-y-2">
+          <span class="font-mono text-[10px] text-mint-400">01 / STUDENT-CENTERED</span>
+          <h3 class="text-lg font-bold text-white">Lấy người học làm trung tâm</h3>
+          <p class="text-xs text-emerald-100/80 leading-relaxed">Mỗi học viên có tốc độ tiếp thu riêng. Giáo viên giỏi là người lắng nghe, kiên nhẫn đồng hành và tạo môi trường an toàn để học viên dám nói sai rồi sửa.</p>
+        </div>
+        <div class="sage-glass rounded-2xl p-6 space-y-2">
+          <span class="font-mono text-[10px] text-mint-400">02 / LEARNING BY DOING</span>
+          <h3 class="text-lg font-bold text-white">Học qua thực hành &amp; Giao tiếp</h3>
+          <p class="text-xs text-emerald-100/80 leading-relaxed">Ngôn ngữ là công cụ kết nối. Kết hợp tình huống đời thực, đóng vai và trò chơi giúp biến kiến thức sách vở thành phản xạ tự nhiên.</p>
+        </div>
+        <div class="sage-glass rounded-2xl p-6 space-y-2">
+          <span class="font-mono text-[10px] text-mint-400">03 / LIFELONG LEARNING</span>
+          <h3 class="text-lg font-bold text-white">Không ngừng trau dồi chuyên môn</h3>
+          <p class="text-xs text-emerald-100/80 leading-relaxed">Luôn cập nhật phương pháp giảng dạy TESOL hiện đại và công cụ số để mỗi tiết học đều mới mẻ và truyền cảm hứng.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared Global Contact & Map Footer -->
+  <footer id="shared-contact-footer" class="pt-8 pb-12 px-4 sm:px-8 max-w-7xl mx-auto">
+    <div class="flex items-center gap-4 mb-6">
+      <div class="flex-1 h-px bg-gradient-to-r from-transparent to-mint-400/50"></div>
+      <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full sage-glass font-mono text-[11px] font-semibold tracking-[0.14em] text-mint-300 uppercase">
+        <span class="w-2 h-2 rounded-full bg-mint-400 animate-pulse"></span>
+        <span>LIÊN HỆ &amp; VỊ TRÍ</span>
+        <span>⌄</span>
+      </div>
+      <div class="flex-1 h-px bg-gradient-to-l from-transparent to-mint-400/50"></div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-5 items-stretch">
+      <div class="lg:col-span-7 sage-glass rounded-3xl p-6 sm:p-7 border-l-4 border-l-mint-400 flex flex-col justify-between gap-5">
+        <div>
+          <h3 class="text-xl font-extrabold text-white mb-2">Trường Đại học Lạc Hồng – Khoa Ngôn ngữ Anh</h3>
+          <p class="text-xs sm:text-sm text-emerald-100/75 leading-relaxed mb-4">
+            Sinh viên chuyên ngành Ngôn ngữ Anh tại Đại học Lạc Hồng, định hướng trở thành Giáo viên Tiếng Anh truyền cảm hứng và ứng dụng công nghệ giảng dạy hiện đại.
+          </p>
+          <ul class="space-y-2 text-xs sm:text-sm text-emerald-50/90">
+            <li><span class="text-mint-400 font-bold">▪</span> <strong>Địa chỉ:</strong> Số 10, Huỳnh Văn Nghệ, P. Bửu Long, TP. Biên Hòa, tỉnh Đồng Nai</li>
+            <li><span class="text-mint-400 font-bold">▪</span> <strong>Sinh viên:</strong> Mai Tấn Phát — Ngành Ngôn ngữ Anh (LHU)</li>
+            <li><span class="text-mint-400 font-bold">▪</span> <strong>Mục tiêu nghề nghiệp:</strong> Giáo viên Tiếng Anh (TESOL &amp; Giao tiếp / Luyện thi)</li>
+            <li><span class="text-mint-400 font-bold">▪</span> <strong>Email:</strong> <span class="text-mint-300 font-mono">maitanphat.lhu@gmail.com</span></li>
+          </ul>
+        </div>
+        <div class="flex flex-wrap gap-2.5 pt-2">
+          <a href="mailto:maitanphat.lhu@gmail.com" class="px-4 py-2 rounded-xl bg-mint-500 hover:bg-mint-400 text-sage-950 font-bold text-xs transition">Gửi Email</a>
+          <button type="button" onclick="copyText('maitanphat.lhu@gmail.com', 'Đã sao chép Email')" class="px-4 py-2 rounded-xl bg-sage-950/90 border border-mint-500/30 hover:border-mint-400 text-mint-300 font-semibold text-xs transition">Copy Email</button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 sage-glass rounded-3xl overflow-hidden min-h-[280px] relative">
+        <iframe
+          title="Bản đồ Đại học Lạc Hồng Cơ sở 1"
+          src="https://maps.google.com/maps?q=%C4%90%E1%BA%A1i+h%E1%BB%8Dc+L%E1%BA%A1c+H%E1%BB%93ng+C%C6%A1+s%E1%BB%9F+1,+Bi%C3%AAn+H%C3%B2a&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          class="w-full h-full min-h-[280px] border-0"
+          style="filter: invert(90%) hue-rotate(155deg) brightness(92%) contrast(92%);"
+          loading="lazy">
+        </iframe>
+        <a href="https://maps.google.com/?q=Đại+học+Lạc+Hồng+Cơ+sở+1,+Biên+Hòa,+Đồng+Nai" target="_blank" rel="noopener noreferrer"
+           class="absolute bottom-3 right-3 px-3.5 py-1.5 rounded-full bg-sage-950/90 border border-mint-400/45 text-mint-300 hover:bg-mint-500 hover:text-sage-950 font-semibold text-xs transition">
+          Mở Google Maps ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="sage-glass rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-mint-300/75">
+      <div>© 2026 <span class="text-mint-300 font-semibold">Mai Tấn Phát</span> • Faculty of English Language • LHU</div>
+      <div class="flex items-center gap-4">
+        <a href="mailto:maitanphat.lhu@gmail.com" class="hover:text-white transition">Email</a>
+        <button type="button" onclick="openCVModal()" class="text-mint-400 hover:text-white font-semibold">CV Studio</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CV Studio Modal -->
+  <div id="cv-modal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 modal-backdrop" onclick="if(event.target===this) closeCVModal()">
+    <div class="bg-white text-slate-900 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-5">
+        <span class="font-mono text-xs font-bold text-emerald-700 uppercase">CV STUDIO • MAI TẤN PHÁT</span>
+        <div class="flex gap-2">
+          <button type="button" onclick="window.print()" class="px-4 py-1.5 rounded-full bg-emerald-600 text-white font-bold text-xs">In / Xuất PDF</button>
+          <button type="button" onclick="closeCVModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-bold">✕</button>
+        </div>
+      </div>
+      <div id="cv-print-sheet" class="space-y-5 text-sm">
+        <div class="flex items-center gap-5 border-b border-slate-200 pb-5">
+          <img src="./assets/avatar.jpg" alt="Mai Tấn Phát" class="w-20 h-20 rounded-2xl object-cover object-top border-2 border-emerald-500" />
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900">Mai Tấn Phát</h2>
+            <p class="text-emerald-700 font-semibold">Sinh viên Ngôn ngữ Anh • Định hướng Giáo viên Tiếng Anh (TESOL)</p>
+            <p class="text-xs text-slate-600 mt-1">Trường Đại học Lạc Hồng (LHU) • TP. Biên Hòa, Đồng Nai • maitanphat.lhu@gmail.com</p>
+          </div>
+        </div>
+        <div>
+          <h3 class="font-bold text-slate-900 uppercase text-xs tracking-wider text-emerald-700 mb-1.5">Mục tiêu nghề nghiệp</h3>
+          <p class="text-slate-700 leading-relaxed">Trở thành Giáo viên Tiếng Anh tận tâm, ứng dụng phương pháp giảng dạy tương tác lấy người học làm trung tâm kết hợp công nghệ giáo dục (EdTech) để giúp học viên tự tin giao tiếp và phát triển toàn diện 4 kỹ năng Nghe – Nói – Đọc – Viết.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <h3 class="font-bold uppercase text-xs tracking-wider text-emerald-700 mb-1.5">Học vấn</h3>
+            <ul class="list-disc pl-4 text-slate-700 space-y-1 text-xs">
+              <li>Tiểu học, THCS, THPT tại Trường Lê Quý Đôn - Quyết Thắng.</li>
+              <li>Cử nhân Ngôn ngữ Anh — Trường Đại học Lạc Hồng (LHU).</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-bold uppercase text-xs tracking-wider text-emerald-700 mb-1.5">Thành tích &amp; Kỹ năng</h3>
+            <ul class="list-disc pl-4 text-slate-700 space-y-1 text-xs">
+              <li>Giải Nhì (Second Prize • XO Category) — Chess &amp; XO Tournament, Khoa Ngôn ngữ Anh LHU.</li>
+              <li>Kỹ năng: Soạn giáo án TESOL, Phát âm IPA, Dịch thuật Anh – Việt, Canva / PowerPoint / Kahoot.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showToast(msg) {
+      const c = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'sage-pill px-4 py-2.5 rounded-xl text-xs font-medium text-mint-300 border border-mint-400/50 shadow-lg';
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => el.remove(), 2500);
+    }
+    function copyText(val, label) {
+      navigator.clipboard && navigator.clipboard.writeText(val);
+      showToast(label + ': ' + val + ' ✓');
+    }
+    function toggleCardFlip() {
+      const card = document.getElementById('lanyard-card');
+      if (card) card.classList.toggle('is-flipped');
+    }
+    function openCVModal() {
+      const m = document.getElementById('cv-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeCVModal() {
+      const m = document.getElementById('cv-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    const I18N_P = {
+      vi: {
+        'hero.badge': 'ENGLISH LANGUAGE • ĐẠI HỌC LẠC HỒNG',
+        'hero.greeting': 'Xin chào, tôi là',
+        'hero.tagline': 'Sinh viên Ngôn ngữ Anh • Định hướng Giáo viên Tiếng Anh (TESOL Educator).',
+        'hero.desc': 'Sinh viên chuyên ngành Ngôn ngữ Anh tại Trường Đại học Lạc Hồng, tốt nghiệp THPT Lê Quý Đôn - Quyết Thắng. Định hướng phát triển thành Giáo viên Tiếng Anh hiện đại: kết hợp phương pháp giảng dạy tương tác, chuẩn hóa phát âm và ứng dụng công nghệ giáo dục.',
+        'about.title': 'Giới thiệu & Định hướng Sư phạm',
+        'skills.title': 'Kỹ năng & Công cụ Giảng dạy',
+        'proj.title': 'Dự án Học thuật & Giảng dạy (Case Studies)',
+        'exp.title': 'Kinh nghiệm & Thành tích tại LHU',
+        'blog.title': 'Triết lý Giảng dạy & Chia sẻ'
+      },
+      en: {
+        'hero.badge': 'ENGLISH LANGUAGE • LAC HONG UNIVERSITY',
+        'hero.greeting': 'Hello, I am',
+        'hero.tagline': 'English Language Student • Aspiring TESOL English Teacher.',
+        'hero.desc': 'English Language major at Lac Hong University and graduate of Le Quy Don - Quyet Thang School. Aspiring to become an inspiring English Teacher blending communicative methodology, phonetics mastery, and interactive EdTech tools.',
+        'about.title': 'About & Teaching Orientation',
+        'skills.title': 'Skills & Teaching Tools',
+        'proj.title': 'Academic & Teaching Projects (Case Studies)',
+        'exp.title': 'Experience & LHU Achievements',
+        'blog.title': 'Teaching Philosophy & Notes'
+      }
+    };
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (I18N_P[lang] && I18N_P[lang][k]) el.textContent = I18N_P[lang][k];
+      });
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        const act = b.getAttribute('data-lang-btn') === lang;
+        b.className = act
+          ? 'lang-btn px-2 py-1 rounded-full bg-mint-500 text-sage-950 font-bold'
+          : 'lang-btn px-2 py-1 rounded-full text-mint-300/75 hover:text-white';
+      });
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCVModal(); });
+  </script>
+</body>
+</html>
