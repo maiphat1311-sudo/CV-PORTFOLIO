@@ -107,7 +107,7 @@
     <div class="sage-pill rounded-full px-4 py-2 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
         <div class="w-8 h-8 rounded-full overflow-hidden border border-mint-400/60">
-          <img src="./assets/avatar.jpg" alt="Mai Tấn Phát" class="w-full h-full object-cover object-top" />
+          <img src="./assets/avatar.jpg" data-asset="avatar.jpg" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/maiphat1311-sudo/CV-PORTFOLIO/main/assets/avatar.jpg';}" alt="Mai Tấn Phát" class="w-full h-full object-cover object-top" />
         </div>
         <div class="leading-tight">
           <div class="text-xs font-bold text-white">Mai Tấn Phát</div>
@@ -141,7 +141,7 @@
         <div class="lg:col-span-5">
           <div class="sage-glass rounded-3xl p-4 h-full">
             <div class="relative w-full h-full min-h-[440px] rounded-2xl overflow-hidden border border-mint-400/35">
-              <img src="./assets/avatar.jpg" alt="Mai Tấn Phát" class="w-full h-full object-cover object-top" />
+              <img src="./assets/avatar.jpg" data-asset="avatar.jpg" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/maiphat1311-sudo/CV-PORTFOLIO/main/assets/avatar.jpg';}" alt="Mai Tấn Phát" class="w-full h-full object-cover object-top" />
               <div class="absolute inset-0 bg-gradient-to-t from-sage-950/85 via-transparent to-transparent"></div>
               <div class="absolute bottom-4 left-4">
                 <span class="px-2.5 py-0.5 rounded-full bg-mint-500/20 border border-mint-400/40 font-mono text-[10px] text-mint-300">ENGLISH LANGUAGE • LHU</span>
@@ -200,7 +200,7 @@
           </div>
           <div class="lg:col-span-7">
             <div class="rounded-2xl overflow-hidden border border-mint-400/35 bg-sage-950 shadow-2xl">
-              <img src="./assets/graduation.jpg" alt="Lễ Trưởng Thành &amp; Tri Ân — Lê Quý Đôn - Quyết Thắng" class="w-full h-auto object-cover" />
+              <img src="./assets/graduation.jpg" data-asset="graduation.jpg" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/maiphat1311-sudo/CV-PORTFOLIO/main/assets/graduation.jpg';}" alt="Lễ Trưởng Thành &amp; Tri Ân — Lê Quý Đôn - Quyết Thắng" class="w-full h-auto object-cover" />
               <div class="px-4 py-2.5 bg-sage-950/90 border-t border-mint-500/20 flex items-center justify-between text-[11px] font-mono text-mint-300/85">
                 <span>Lễ Trưởng Thành &amp; Tri Ân • IGC School</span>
                 <span>Lê Quý Đôn - Quyết Thắng</span>
@@ -313,7 +313,7 @@
       </div>
       <div id="cv-print-sheet" class="space-y-5 text-sm">
         <div class="flex items-center gap-5 border-b border-slate-200 pb-5">
-          <img src="./assets/avatar.jpg" alt="Mai Tấn Phát" class="w-20 h-20 rounded-2xl object-cover object-top border-2 border-emerald-500" />
+          <img src="./assets/avatar.jpg" data-asset="avatar.jpg" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/maiphat1311-sudo/CV-PORTFOLIO/main/assets/avatar.jpg';}" alt="Mai Tấn Phát" class="w-20 h-20 rounded-2xl object-cover object-top border-2 border-emerald-500" />
           <div>
             <h2 class="text-2xl font-extrabold text-slate-900">Mai Tấn Phát</h2>
             <p class="text-emerald-700 font-semibold">Sinh viên Ngôn ngữ Anh • Định hướng Giáo viên Tiếng Anh (TESOL)</p>
@@ -408,6 +408,27 @@
           : 'lang-btn px-2 py-1 rounded-full text-mint-300/75 hover:text-white';
       });
     }
+    const ASSET_CDN_BASE = "https://raw.githubusercontent.com/maiphat1311-sudo/CV-PORTFOLIO/main/assets/";
+    const IS_SANDBOX_EMBED = (
+      window.location.hostname.includes('googleusercontent.com') ||
+      window.location.hostname.includes('gstatic.com') ||
+      window.location.protocol === 'about:' ||
+      window.location.protocol === 'data:'
+    );
+    function hydrateAssets() {
+      document.querySelectorAll('img[data-asset]').forEach(img => {
+        const file = img.getAttribute('data-asset');
+        const cdnUrl = ASSET_CDN_BASE + file;
+        img.onerror = function() {
+          if (this.src !== cdnUrl) {
+            this.onerror = null;
+            this.src = cdnUrl;
+          }
+        };
+        if (IS_SANDBOX_EMBED) img.src = cdnUrl;
+      });
+    }
+    document.addEventListener('DOMContentLoaded', hydrateAssets);
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCVModal(); });
   </script>
 </body>
